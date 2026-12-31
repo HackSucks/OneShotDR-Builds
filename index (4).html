@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>OneShot Android Port — Play OneShot WME on Mobile</title>
+
+  <meta name="description" content="Download OneShot: World Machine Edition for Android. An unofficial fan port of the OneShot WME PC game — full content, touch controls, no emulator. Bring your own game files." />
+  <meta name="keywords" content="OneShot mobile, OneShot Android, OneShot APK, OneShot World Machine Edition Android, OneShot WME Android port, OneShot download Android, play OneShot on phone, OneShot Android port, OneShotDR" />
+  <meta name="author" content="HackSucks" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hacksucks.github.io/OneShotDR-Builds/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OneShot Android Port — Play WME on Your Phone" />
+  <meta property="og:description" content="An unofficial Android port of OneShot: World Machine Edition. Touch controls, controller support, no emulator. Bring your own copy of WME." />
+  <meta property="og:image" content="https://hacksucks.github.io/OneShotDR-Builds/512x512.png" />
+  <meta property="og:url" content="https://hacksucks.github.io/OneShotDR-Builds/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OneShot Android Port" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OneShot Android Port — OneShot WME on Mobile" />
+  <meta name="twitter:description" content="Play OneShot: World Machine Edition on Android. Touch controls, controller support, bring your own game files." />
+  <meta name="twitter:image" content="https://hacksucks.github.io/OneShotDR-Builds/512x512.png" />
+
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OneShot: World Machine Edition — Android Port",
+    "operatingSystem": "Android 6.0+",
+    "applicationCategory": "Game",
+    "description": "An unofficial fan port of OneShot: World Machine Edition for Android. Full WME content including Solstice route and the Barrens, with touch controls. No emulator required.",
+    "url": "https://hacksucks.github.io/OneShotDR-Builds/",
+    "author": {
+      "@type": "Person",
+      "name": "HackSucks"
+    },
+    "softwareVersion": "1.3.3-HOTFIX",
+    "releaseNotes": "Proper FMOD audio, controller support, TWM intro and tower bed fixes. Based on OneShot WME v1.24.12.4.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="homescreenicon.PNG" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:        #0e0c13;
+      --bg-panel:  #16121f;
+      --bg-raise:  #1c1728;
+      --border:    #2e2840;
+      --border-hi: #4a3f68;
+      --text:      #d9cdb8;
+      --text-dim:  #7a6f88;
+      --text-faint:#3e3852;
+      --gold:      #e8a825;
+      --gold-dim:  #b07a18;
+      --gold-glow: rgba(232,168,37,.15);
+      --lavender:  #9b7fc0;
+      --lavender-dim: #5c4a80;
+      --green:     #5aad5a;
+      --amber:     #d4882a;
+      --red:       #cc4444;
+      --blue:      #4a9cc4;
+      --white:     #f0ebff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.4rem;
+    }
+    .wrap-wide {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.4rem;
+    }
+
+    /* ── LINKS ── */
+    a { color: var(--lavender); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--white); }
+
+    /* ── MONOSPACE UTILITY ── */
+    .mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82em;
+      letter-spacing: 0;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .topbar-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+    .topbar-brand strong { color: var(--gold); font-weight: 700; }
+    .topbar-links {
+      display: flex;
+      gap: 1.4rem;
+      list-style: none;
+    }
+    .topbar-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .topbar-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+    .hero-sun {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      overflow: hidden;
+      box-shadow: 0 0 60px 12px var(--gold-glow), 0 0 0 1px rgba(232,168,37,.2);
+    }
+    .hero-sun img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+    .hero-niko {
+      width: 130px;
+      margin: 2.2rem auto 0;
+      display: block;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 4px 18px rgba(232,168,37,.25));
+      animation: niko-bob 4s ease-in-out infinite alternate;
+    }
+    @keyframes niko-bob {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-10px); }
+    }
+
+    .hero-actions {
+      margin-top: 2.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--gold);
+      color: #0e0c13;
+      font-weight: 700;
+      box-shadow: 0 2px 20px rgba(232,168,37,.3);
+    }
+    .btn-primary:hover { background: #f0b830; box-shadow: 0 4px 28px rgba(232,168,37,.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border-hi);
+    }
+    .btn-outline:hover { color: var(--text); border-color: var(--text-dim); }
+    .btn-ghost-red {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid #5a2020;
+    }
+    .btn-ghost-red:hover { background: #2a0f0f; border-color: var(--red); }
+    .btn-ghost-blue {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid #1e3d52;
+    }
+    .btn-ghost-blue:hover { background: #0d1f2a; border-color: var(--blue); }
+
+    /* ── SECTION HEADERS ── */
+    .section {
+      padding: 3.5rem 0;
+    }
+    .section + .section {
+      border-top: 1px solid var(--border);
+    }
+    .section-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 0.6rem;
+    }
+    .section h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── PROSE ── */
+    .prose p {
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose em { color: var(--gold); font-style: normal; font-weight: 500; }
+    .prose a { color: var(--lavender); }
+
+    /* ── VERSION CARD ── */
+    .version-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.6rem;
+    }
+    .version-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .version-meta {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid;
+      letter-spacing: 0.04em;
+    }
+    .tag-green  { border-color: var(--green);   color: var(--green);   background: rgba(90,173,90,.08); }
+    .tag-amber  { border-color: var(--amber);   color: var(--amber);   background: rgba(212,136,42,.08); }
+    .tag-dim    { border-color: var(--border);  color: var(--text-dim); background: transparent; }
+    .tag-blue   { border-color: var(--blue);    color: var(--blue);    background: rgba(74,156,196,.08); }
+    .tag-purple { border-color: var(--lavender-dim); color: var(--lavender); background: transparent; }
+
+    /* ── BUILD TYPES ── */
+    .build-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 540px) { .build-grid { grid-template-columns: 1fr; } }
+    .build-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem;
+    }
+    .build-block.rel { border-top: 2px solid var(--green); }
+    .build-block.can { border-top: 2px solid var(--amber); }
+    .build-block-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+    .build-block.rel .build-block-title { color: var(--green); }
+    .build-block.can .build-block-title { color: var(--amber); }
+    .build-block p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    /* ── FEATURES ── */
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .feature-item {
+      background: var(--bg-panel);
+      padding: 1.3rem 1.2rem;
+      transition: background 0.15s;
+    }
+    .feature-item:hover { background: var(--bg-raise); }
+    .feature-item-icon {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+    .feature-item-title {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+    .feature-item-desc {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ── SCREENSHOTS ── */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .shot {
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .shot img { width: 100%; display: block; }
+    .shot-cap {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-faint);
+      padding: 0.4rem 0.7rem;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    /* ── TWM FRAMES ── */
+    .twm-frame {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background: #0a1520;
+    }
+    .twm-bar {
+      background: #0d1e2c;
+      border-bottom: 1px solid #1e3040;
+      padding: 0.45rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .twm-dot-row { display: flex; gap: 5px; }
+    .twm-dot-r { width: 9px; height: 9px; border-radius: 50%; background: #cc4444; }
+    .twm-dot-y { width: 9px; height: 9px; border-radius: 50%; background: #d4882a; }
+    .twm-dot-g { width: 9px; height: 9px; border-radius: 50%; background: #5aad5a; }
+    .twm-bar-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+      margin-left: 0.4rem;
+    }
+    .twm-frame img { width: 100%; display: block; }
+
+    /* ── CONTROLS ── */
+    .controls-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 580px) { .controls-layout { grid-template-columns: 1fr; } }
+    .ctrl-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.3rem 1.2rem;
+    }
+    .ctrl-panel-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 1.1rem;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: 44px 44px 44px;
+      grid-template-rows: 44px 44px 44px;
+      gap: 3px;
+      width: fit-content;
+      margin: 0 auto 0.7rem;
+    }
+    .dpad-btn {
+      background: var(--bg-raise);
+      border: 1px solid var(--border-hi);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .dpad-empty { background: transparent; border: none; }
+    .dpad-arr { font-size: 0.95rem; color: var(--text); line-height: 1; }
+    .keycap {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      background: var(--bg);
+      border: 1px solid #3a3060;
+      border-radius: 2px;
+      padding: 0 3px;
+      color: var(--gold);
+      line-height: 1.5;
+    }
+
+    .face-btns {
+      display: grid;
+      grid-template-columns: 44px 44px 44px;
+      grid-template-rows: 44px 44px 44px;
+      gap: 3px;
+      width: fit-content;
+      margin: 0 auto 1rem;
+    }
+    .fbtns-empty { background: transparent; }
+    .fbtn {
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: 2px solid transparent;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .fbtn-a { background: #152015; border-color: var(--green);   color: var(--green); }
+    .fbtn-b { background: #201515; border-color: var(--red);     color: var(--red); }
+    .fbtn-x { background: #151820; border-color: var(--blue);    color: var(--blue); }
+    .fbtn-y { background: #201a10; border-color: var(--amber);   color: var(--amber); }
+
+    .btn-map {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .btn-map-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .btn-map-row .label-name { flex: 1; }
+    .fbtn-sm {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .shoulder-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--bg-raise);
+      border: 1px solid var(--border-hi);
+      border-radius: 5px;
+    }
+    .shoulder-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--lavender);
+      font-weight: 700;
+    }
+    .shoulder-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ── RESADDER ── */
+    .resadder-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--blue);
+      border-radius: 6px;
+      padding: 1.5rem 1.6rem;
+    }
+    .resadder-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .resadder-block .prose p { font-size: 0.9rem; }
+    .platform-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .plat-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      border: 1px solid;
+    }
+    .plat-win  { border-color: var(--blue); color: var(--blue); background: rgba(74,156,196,.08); }
+    .plat-soon { border-color: var(--border); color: var(--text-faint); }
+
+    /* ── BUG REPORTS ── */
+    .bug-block {
+      background: #180d0d;
+      border: 1px solid #4a1818;
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .bug-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .bug-text { flex: 1; }
+    .bug-text p { font-size: 0.9rem; color: var(--text); line-height: 1.7; margin-bottom: 0.8rem; }
+    .bug-text em { color: var(--gold); font-style: normal; }
+
+    /* ── CREDITS ── */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .credit-item {
+      background: var(--bg-panel);
+      padding: 1.1rem 1rem;
+    }
+    .credit-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 0.3rem;
+    }
+    .credit-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .credit-detail {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* ── NIKO DIALOGUE ── */
+    .niko-dialogue {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.3rem 1.4rem;
+    }
+    @media (max-width: 480px) {
+      .niko-dialogue { flex-direction: column; align-items: center; text-align: center; }
+    }
+    .niko-dialogue img {
+      width: 70px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(232,168,37,.2));
+    }
+    .dialogue-text .speaker-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+    .dialogue-text p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0 3rem;
+      text-align: center;
+    }
+    .footer-niko {
+      width: 48px;
+      image-rendering: pixelated;
+      display: block;
+      margin: 0 auto 1rem;
+      opacity: 0.7;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.9;
+    }
+    footer a { color: var(--lavender); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+    footer .disclaimer {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-faint);
+    }
+
+    /* ── SMALL UTILS ── */
+    .note {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-top: 0.6rem;
+    }
+    .spacer { height: 1.2rem; }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 540px) {
+      body { font-size: 16px; }
+      .hero { padding: 3rem 0 2.5rem; }
+      .section { padding: 2.5rem 0; }
+      .topbar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<header class="topbar">
+  <div class="wrap-wide topbar-inner">
+    <div class="topbar-brand"><strong>OneShot</strong> · Android Port</div>
+    <nav aria-label="Page navigation">
+      <ul class="topbar-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#controls">Controls</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="https://github.com/HackSucks/OneShotDR-Builds" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<main>
+<div class="wrap">
+  <section class="hero" id="top">
+    <div class="hero-sun" aria-hidden="true">
+      <img src="512x512.png" alt="The Sun from OneShot" loading="eager" />
+    </div>
+
+    <h1>OneShot<span>: World Machine Edition</span><br>on Android</h1>
+    <p class="hero-sub">Hiya! An unofficial fan port, carry the light with you ^w^</p>
+
+    <img src="niko.png" alt="Niko holding the sun" class="hero-niko" />
+
+    <div class="hero-actions">
+      <a href="https://github.com/HackSucks/OneShotDR-Builds/releases" class="btn btn-primary">⬇ Download APK</a>
+      <a href="#setup" class="btn btn-outline">Setup Guide</a>
+      <a href="https://github.com/HackSucks/OneShotDR-Builds/issues" class="btn btn-ghost-red" target="_blank" rel="noopener">🐛 Report a Bug</a>
+    </div>
+    <p class="note" style="margin-top:1.2rem;">Android 6.0+ · Sideload required · Non-commercial fan port</p>
+  </section>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="about">
+    <p class="section-eyebrow">What is this?</p>
+    <h2>OneShot on your phone</h2>
+    <div class="prose reveal">
+      <p>
+        <em>OneShot: World Machine Edition</em> is the expanded re-release of the cult RPG by FutureCat — a quiet, strange game about Niko, a small child carrying a lightbulb sun through a world on the edge of dying out. A world that, notably, knows you're there.
+      </p>
+      <p>
+        This is an <em>unofficial fan port</em> that brings the full WME experience to Android. No emulator, no wrapper app, no RetroArch setup — just patch the APK with your own game files, install, and play. It includes all World Machine Edition content: the Solstice route, the Barrens, all WME-exclusive areas, and the original soundtrack.
+      </p>
+      <p>
+        OneShot and all related assets belong to <em>FutureCat</em>. This port is made out of love, not for money. If you haven't played OneShot yet, <a href="https://store.steampowered.com/app/420530/OneShot/" target="_blank" rel="noopener">buy it on Steam first</a> — it's worth it.
+      </p>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="niko-dialogue reveal">
+      <img src="niko_speak.png" alt="Niko" />
+      <div class="dialogue-text">
+        <div class="speaker-name">Niko</div>
+        <p>Do you think… the sun will make it home okay?</p>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ VERSION ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="version">
+    <p class="section-eyebrow">Current Release</p>
+    <h2>Version info</h2>
+
+    <div class="version-card reveal">
+      <div>
+        <div class="version-num">v1.3.3-HOTFIX</div>
+        <div class="version-meta">Compiled 27 December 2026 · Based on OneShot WME v1.24.12.4.1</div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-green">Stable</span>
+        <span class="tag tag-dim">WME v1.24.12.4.1</span>
+        <span class="tag tag-dim">Android 6.0+</span>
+      </div>
+    </div>
+
+    <div class="prose reveal">
+      <p>1.3.3-HOTFIX makes big changes: proper FMOD audio, controller support, a fixed TWM intro, a fix for the RNG bug that stopped the tower bed working, and many more bug fixes. I hope you enjoy this! ^w^</p>
+      <p><em>NOTICE!</em> While ResAdder 2.0 is being made, 1.3.3-HOTFIX is temporarily the full game. This will change when ResAdder 2.0 is finished.</p>
+      <p>Current Canary: <em>1.1-CAN</em></p>
+    </div>
+
+    <div class="build-grid reveal">
+      <div class="build-block rel">
+        <div class="build-block-title">REL — Release</div>
+        <p>Stable builds for general use. Tested before publishing. Unless you're helping with testing, this is what you want.</p>
+      </div>
+      <div class="build-block can">
+        <div class="build-block-title">CAN — Canary</div>
+        <p>Early-access builds with new features that may not be fully stable yet. Great for testers. Save often.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ SETUP / RESADDER ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="setup">
+    <p class="section-eyebrow">Getting started</p>
+    <h2>Setup &amp; ResAdder</h2>
+
+    <div class="prose reveal" style="margin-bottom:1.4rem;">
+      <p>
+        In the interest of trying to prevent piracy of a good game, the APKs don't include the game files (see the notice above for 1.3.3-HOTFIX). You'll need <em>OneShot: World Machine Edition</em> (NOT the original 2016 version) and <em>JDK 8 or above</em>, which you can get from <a href="https://adoptium.net/temurin/releases" target="_blank" rel="noopener">Adoptium</a>.
+      </p>
+    </div>
+
+    <div class="resadder-block reveal">
+      <div class="resadder-title">⚙ ResAdder <span style="font-size:0.8rem;color:var(--text-dim);font-weight:400;margin-left:0.3rem;">v1.0</span></div>
+      <div class="prose">
+        <p>
+          ResAdder packages your game files into the APK automatically. Put your <em>content</em> and <em>gamedata</em> folders (from your PC copy of the game) and the downloaded APK in the same folder as the extracted ResAdder tool, then run it. It handles everything else — no manual file copying.
+        </p>
+        <p>
+          Once ResAdder finishes, you'll have a ready-to-install APK with your game files baked in. Transfer it to your device and sideload it.
+        </p>
+      </div>
+      <div class="platform-badges">
+        <span class="plat-badge plat-win">✔ Windows</span>
+        <span class="plat-badge plat-soon">⏳ Linux — coming soon</span>
+        <span class="plat-badge plat-soon">⏳ macOS — coming soon</span>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1rem;">Enable <em>Install from unknown sources</em> in your Android settings before sideloading. adb install also works.</p>
+  </section>
+</div>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="features">
+    <p class="section-eyebrow">What's in the port</p>
+    <h2>Features</h2>
+
+    <div class="features-list reveal">
+      <div class="feature-item">
+        <div class="feature-item-icon">☀️</div>
+        <div class="feature-item-title">Full WME Content</div>
+        <div class="feature-item-desc">Every area, route, and secret from World Machine Edition — Solstice, the Barrens, all of it.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">🎮</div>
+        <div class="feature-item-title">Touch Controls</div>
+        <div class="feature-item-desc">On-screen D-pad and face buttons, plus controller support with a touch UI toggle when one is detected.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">💾</div>
+        <div class="feature-item-title">Local Saves</div>
+        <div class="feature-item-desc">Save files are stored on your device. Back them up anytime with a file manager.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">🖥️</div>
+        <div class="feature-item-title">World Machine UI</div>
+        <div class="feature-item-desc">The in-game desktop experience adapted for mobile screen sizes.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">🎵</div>
+        <div class="feature-item-title">Original Soundtrack</div>
+        <div class="feature-item-desc">Every track plays in full, including WME additions. No missing music.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">📦</div>
+        <div class="feature-item-title">Native APK</div>
+        <div class="feature-item-desc">No RetroArch, no Joiplay, no wrapper. Install and play directly.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ THE WORLD MACHINE ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="worldmachine">
+    <p class="section-eyebrow">In-game system</p>
+    <h2>The World Machine</h2>
+
+    <div class="reveal">
+      <div class="twm-frame">
+        <div class="twm-bar">
+          <div class="twm-dot-row">
+            <div class="twm-dot-r"></div>
+            <div class="twm-dot-y"></div>
+            <div class="twm-dot-g"></div>
+          </div>
+          <span class="twm-bar-label">WORLD MACHINE — BOOT SEQUENCE</span>
+        </div>
+        <img src="twmbootup.PNG" alt="The World Machine boot screen as shown in the OneShot Android port" loading="lazy" />
+      </div>
+
+      <div class="twm-frame">
+        <div class="twm-bar">
+          <div class="twm-dot-row">
+            <div class="twm-dot-r"></div>
+            <div class="twm-dot-y"></div>
+            <div class="twm-dot-g"></div>
+          </div>
+          <span class="twm-bar-label">WORLD MACHINE — DESKTOP</span>
+        </div>
+        <img src="twmdesktop.PNG" alt="The World Machine desktop as shown in the OneShot Android port" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ SCREENSHOTS ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="screenshots">
+    <p class="section-eyebrow">Gameplay</p>
+    <h2>Screenshots</h2>
+    <div class="shots-grid reveal">
+      <div class="shot">
+        <img src="gameplay1.PNG" alt="OneShot Android gameplay screenshot — Niko exploring" loading="lazy" />
+        <div class="shot-cap">gameplay · 01</div>
+      </div>
+      <div class="shot">
+        <img src="gameplay2.PNG" alt="OneShot Android gameplay screenshot" loading="lazy" />
+        <div class="shot-cap">gameplay · 02</div>
+      </div>
+      <div class="shot">
+        <img src="gameplay3.PNG" alt="OneShot Android gameplay screenshot" loading="lazy" />
+        <div class="shot-cap">gameplay · 03</div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ CONTROLS ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="controls">
+    <p class="section-eyebrow">Input mapping</p>
+    <h2>Controls</h2>
+    <p class="prose" style="margin-bottom:1.4rem;font-size:0.9rem;color:var(--text-dim);">
+      Play with the touch overlay or a controller. When a controller is detected, you can toggle the touch UI.
+    </p>
+
+    <div class="controls-layout reveal">
+      <!-- D-pad -->
+      <div class="ctrl-panel">
+        <div class="ctrl-panel-title">D-Pad</div>
+        <div class="dpad">
+          <div></div>
+          <div class="dpad-btn" aria-label="Up arrow">
+            <span class="dpad-arr">▲</span>
+            <span class="keycap">↑</span>
+          </div>
+          <div></div>
+          <div class="dpad-btn" aria-label="Left arrow">
+            <span class="dpad-arr">◀</span>
+            <span class="keycap">←</span>
+          </div>
+          <div></div>
+          <div class="dpad-btn" aria-label="Right arrow">
+            <span class="dpad-arr">▶</span>
+            <span class="keycap">→</span>
+          </div>
+          <div></div>
+          <div class="dpad-btn" aria-label="Down arrow">
+            <span class="dpad-arr">▼</span>
+            <span class="keycap">↓</span>
+          </div>
+          <div></div>
+        </div>
+        <p class="note" style="text-align:center;">Each direction → corresponding arrow key</p>
+      </div>
+
+      <!-- Face buttons -->
+      <div class="ctrl-panel">
+        <div class="ctrl-panel-title">Face Buttons</div>
+
+        <div class="shoulder-row">
+          <span class="shoulder-label">RB</span>
+          <span class="keycap" style="font-size:0.7rem;">LShift</span>
+          <span class="shoulder-desc" style="margin-left:0.3rem;">Slow Walk</span>
+        </div>
+
+        <div class="face-btns">
+          <div></div>
+          <div class="fbtn fbtn-y"><span>Y</span><span class="keycap">S</span></div>
+          <div></div>
+          <div class="fbtn fbtn-x"><span>X</span><span class="keycap">A</span></div>
+          <div></div>
+          <div class="fbtn fbtn-b"><span>B</span><span class="keycap">X</span></div>
+          <div></div>
+          <div class="fbtn fbtn-a"><span>A</span><span class="keycap">Z</span></div>
+          <div></div>
+        </div>
+
+        <div class="btn-map">
+          <div class="btn-map-row">
+            <span class="fbtn-sm fbtn-a">A</span>
+            <span class="label-name">Confirm / Interact</span>
+            <span class="keycap">Z</span>
+          </div>
+          <div class="btn-map-row">
+            <span class="fbtn-sm fbtn-b">B</span>
+            <span class="label-name">Cancel / Back</span>
+            <span class="keycap">X</span>
+          </div>
+          <div class="btn-map-row">
+            <span class="fbtn-sm fbtn-x">X</span>
+            <span class="label-name">Menu / Action</span>
+            <span class="keycap">A</span>
+          </div>
+          <div class="btn-map-row">
+            <span class="fbtn-sm fbtn-y">Y</span>
+            <span class="label-name">Secondary Action</span>
+            <span class="keycap">S</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="niko-dialogue reveal">
+      <img src="niko_surprised.png" alt="Niko surprised" />
+      <div class="dialogue-text">
+        <div class="speaker-name">Niko</div>
+        <p>Oh! You can play on your phone now? That means you can take the sun with you everywhere. That's amazing!</p>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ BUG REPORTS ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="bugs">
+    <p class="section-eyebrow">Something wrong?</p>
+    <h2>Bug Reports</h2>
+    <div class="bug-block reveal">
+      <div class="bug-icon">🐛</div>
+      <div class="bug-text">
+        <p>
+          Please report bugs as a GitHub <em>Issue</em> — it keeps things trackable. Include your Android version, what happened, and how to reproduce it if you can.
+        </p>
+        <p style="margin-bottom:0;">
+          Bugs are inevitable, so I'd appreciate the reports so I can fix them as fast as possible. I'm playtesting too!
+        </p>
+        <div style="margin-top:0.9rem;">
+          <a href="https://github.com/HackSucks/OneShotDR-Builds/issues" target="_blank" rel="noopener" class="btn btn-ghost-red">⚠ Open an Issue on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ CREDITS ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="credits">
+    <p class="section-eyebrow">Made possible by</p>
+    <h2>Credits</h2>
+    <div class="credits-grid reveal">
+      <div class="credit-item">
+        <div class="credit-role">Original Game</div>
+        <div class="credit-name">FutureCat</div>
+        <div class="credit-detail">Developers of OneShot and OneShot: World Machine Edition. <a href="https://futurecat.itch.io/" target="_blank" rel="noopener">futurecat.itch.io</a></div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Android Port</div>
+        <div class="credit-name">Me, NVMe</div>
+        <div class="credit-detail">Port developer. Touch controls, ResAdder, and everything else that makes this work on Android.</div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Dev Tooling</div>
+        <div class="credit-name">My toolbox</div>
+        <div class="credit-detail">ILSpy, dnSpy, Visual Studio, VS Code, MGCB tools and the .NET CLI.</div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Asset Processing</div>
+        <div class="credit-name">xnbcli</div>
+        <div class="credit-detail">ResAdder is built with xnbcli, zipalign, jarsigner and PyInstaller.</div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Community</div>
+        <div class="credit-name">You</div>
+        <div class="credit-detail">Players, testers, and everyone who reported bugs or spread the word.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ═══ DOWNLOAD ═══ -->
+<div style="border-top:1px solid var(--border);">
+<div class="wrap">
+  <section class="section" id="download">
+    <p class="section-eyebrow">Get the game</p>
+    <h2>Download</h2>
+    <div class="prose reveal" style="margin-bottom:1.6rem;">
+      <p>
+        Grab the APK from GitHub Releases and sideload it. You'll need to have <em>Install from unknown sources</em> enabled — this varies by Android version and manufacturer, but it's usually under Security settings or in your browser/file manager's permissions.
+      </p>
+      <p>
+        Requires <em>Android 6.0 (Marshmallow)</em> or later. Use <em>ResAdder</em> first to add your game files into the APK before installing.
+      </p>
+    </div>
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+      <a href="https://github.com/HackSucks/OneShotDR-Builds/releases" target="_blank" rel="noopener" class="btn btn-primary">⬇ Download APK</a>
+      <a href="#setup" class="btn btn-ghost-blue">⚙ Setup Guide</a>
+      <a href="https://github.com/HackSucks/OneShotDR-Builds/issues" target="_blank" rel="noopener" class="btn btn-ghost-red">🐛 Report a Bug</a>
+    </div>
+  </section>
+</div>
+</div>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <img src="niko_yum.png" alt="" class="footer-niko" aria-hidden="true" />
+    <p>OneShot &amp; OneShot: World Machine Edition are property of <a href="https://futurecat.itch.io/" target="_blank" rel="noopener">FutureCat</a>.</p>
+    <p>This is an unofficial, non-commercial fan port. Not affiliated with or endorsed by FutureCat.</p>
+    <div class="disclaimer">
+      <p>Port by HackSucks · v1.3.3-HOTFIX · December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
