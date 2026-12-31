@@ -1,46 +1,58 @@
 # OneShotDR-Builds
-see the website for info.
 
-or listen to the video: https://youtu.be/GUxkZAtBbk8
+See the website for info, or listen to the video: https://youtu.be/GUxkZAtBbk8
 
-in the interest of trying to prevent piracy of a good game, the .apk files you grab from the releases page do NOT include the game files. including those would enable piracy, which i dont want for small indie games.
+## Why there are no game files
 
-to make the game, function. you need to create a folder, put the 'content' and 'gamedata' folders from an installation of OneShot: WME (doesnt matter where its from, it just has to be the WME version and NOT the original 2016 version), and the .apk youve downloaded. download the ResAdder .zip from the Releases page, and unzip it to the same directory. then just run the .exe, and let it run. once done, you can now install THAT .apk on your device, and play OneShot. you need to have JDK 8 or above installed. these can be obtained as OpenJDK from: https://adoptium.net/temurin/releases.
+In the interest of trying to prevent piracy of a good game, the .apk files you grab from the Releases page do NOT include the game files. Including those would enable piracy, which I don't want for small indie games.
 
-NOTICE!: While ResAdder 2.0 is made, 1.3.3-HOTFIX is temporarily the full game. this will be changed when ResAdder 2.0 is finished.
+## How to make the game function
 
+You'll need:
 
-bugs are inevitable, so i would appreciate if you reported them so i can get them fixed as fast as possible. im also playtesting the game myself to fix any bugs.
+- An installation of **OneShot: WME** (doesn't matter where it's from, it just has to be the WME version and NOT the original 2016 version)
+- JDK 8 or above (you can get it as OpenJDK from https://adoptium.net/temurin/releases)
+- The .apk and the ResAdder .zip from the Releases page
 
+Then:
 
+1. Create a folder.
+2. Put the `content` and `gamedata` folders from your OneShot: WME installation in it, along with the .apk you downloaded.
+3. Unzip ResAdder into that same folder.
+4. Run the .exe, and let it do its thing.
+5. Once it's done, install THAT .apk on your device and play OneShot.
 
+**NOTICE!** While ResAdder 2.0 is being made, 1.3.3-HOTFIX is temporarily the full game. This will change when ResAdder 2.0 is finished.
 
-the current *Canary* release is:
-1.1-CAN.
+## Current versions
 
-the current *Release* build is:
-1.3.3-HOTFIX.
+- **Release:** 1.3.3-HOTFIX
+- **Canary:** 1.1-CAN
 
+## Bugs
 
- 
-# Credits
+Bugs are inevitable, so I would appreciate it if you reported them so I can get them fixed as fast as possible. I'm also playtesting the game myself to fix any bugs.
 
-FutureCat, developers of OneShot.
-obviously, me.
+## Credits
 
+- Future Cat, developers of OneShot
+- Obviously, me
 
-# Tools i used
+## Tools I used
 
-DECOMP:
-ILSpy and dnSpy.
-Visual Studio IDE
+**Decomp**
 
-PORT:
-Visual Studio Code IDE
-MGCB tools by MonoGame developers
-.NET CLI
+- ILSpy and dnSpy
+- Visual Studio IDE
 
-RESADDER:
-xnbcli
-zipalign and jarsigner
-PyInstaller
+**Port**
+
+- Visual Studio Code IDE
+- MGCB tools by MonoGame developers
+- .NET CLI
+
+**ResAdder**
+
+- xnbcli
+- zipalign and jarsigner
+- PyInstaller
