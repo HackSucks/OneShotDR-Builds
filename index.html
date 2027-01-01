@@ -820,7 +820,6 @@
 
     <div class="prose reveal">
       <p>1.3.3-HOTFIX makes big changes: proper FMOD audio, controller support, a fixed TWM intro, a fix for the RNG bug that stopped the tower bed working, and many more bug fixes. I hope you enjoy this! ^w^</p>
-      <p><em>NOTICE!</em> While ResAdder 2.0 is being made, 1.3.3-HOTFIX is temporarily the full game. This will change when ResAdder 2.0 is finished.</p>
       <p>Current Canary: <em>1.1-CAN</em></p>
     </div>
 
@@ -847,24 +846,21 @@
 
     <div class="prose reveal" style="margin-bottom:1.4rem;">
       <p>
-        In the interest of trying to prevent piracy of a good game, the APKs don't include the game files (see the notice above for 1.3.3-HOTFIX). You'll need <em>OneShot: World Machine Edition</em> (NOT the original 2016 version) and <em>JDK 8 or above</em>, which you can get from <a href="https://adoptium.net/temurin/releases" target="_blank" rel="noopener">Adoptium</a>.
+        The APKs don't include the game files. ResAdder 2.0 carries them compressed and encrypted, and unlocks them once you prove you own the game. You'll need <em>OneShot: World Machine Edition</em> (NOT the original 2016 version) and <em>JDK 8 or above</em>, which you can get from <a href="https://adoptium.net/temurin/releases" target="_blank" rel="noopener">Adoptium</a>.
       </p>
     </div>
 
     <div class="resadder-block reveal">
-      <div class="resadder-title">⚙ ResAdder <span style="font-size:0.8rem;color:var(--text-dim);font-weight:400;margin-left:0.3rem;">v1.0</span></div>
+      <div class="resadder-title">⚙ ResAdder <span style="font-size:0.8rem;color:var(--text-dim);font-weight:400;margin-left:0.3rem;">v2.0</span></div>
       <div class="prose">
-        <p>
-          ResAdder packages your game files into the APK automatically. Put your <em>content</em> and <em>gamedata</em> folders (from your PC copy of the game) and the downloaded APK in the same folder as the extracted ResAdder tool, then run it. It handles everything else — no manual file copying.
-        </p>
-        <p>
-          Once ResAdder finishes, you'll have a ready-to-install APK with your game files baked in. Transfer it to your device and sideload it.
-        </p>
+        <p>ResAdder 2.0 is a complete rethink. Give it a file from your copy of the game, or select your game folder, and it decrypts the data and builds your APK.</p>
+        <p>Install Python, extract ResAdder, then run <em>python -m resadder</em> in that folder for the CLI, with an optional GUI. There's a .bat for Windows and a .sh for UNIX systems.</p>
+        <p>Supported: Windows x64 (CPython 3.12), Linux x64 (3.14), Linux arm64 and armv7 (3.12), Termux arm64 and x64 (3.14).</p>
       </div>
       <div class="platform-badges">
         <span class="plat-badge plat-win">✔ Windows</span>
-        <span class="plat-badge plat-soon">⏳ Linux — coming soon</span>
-        <span class="plat-badge plat-soon">⏳ macOS — coming soon</span>
+        <span class="plat-badge plat-win">✔ Linux</span>
+        <span class="plat-badge plat-win">✔ Termux</span>
       </div>
     </div>
 
@@ -1125,7 +1121,7 @@
       <div class="credit-item">
         <div class="credit-role">Asset Processing</div>
         <div class="credit-name">xnbcli</div>
-        <div class="credit-detail">ResAdder is built with xnbcli, zipalign, jarsigner and PyInstaller.</div>
+        <div class="credit-detail">XNB processing, plus zipalign and jarsigner for the APK.</div>
       </div>
       <div class="credit-item">
         <div class="credit-role">Community</div>
@@ -1148,7 +1144,7 @@
         Grab the APK from GitHub Releases and sideload it. You'll need to have <em>Install from unknown sources</em> enabled — this varies by Android version and manufacturer, but it's usually under Security settings or in your browser/file manager's permissions.
       </p>
       <p>
-        Requires <em>Android 6.0 (Marshmallow)</em> or later. Use <em>ResAdder</em> first to add your game files into the APK before installing.
+        Requires <em>Android 6.0 (Marshmallow)</em> or later. Use <em>ResAdder</em> first to build your APK before installing.
       </p>
     </div>
     <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.75rem;">
