@@ -10,19 +10,20 @@ In the interest of trying to prevent piracy of a good game, the .apk files you g
 
 You'll need:
 
-- An installation of **OneShot: WME** (doesn't matter where it's from, it just has to be the WME version and NOT the original 2016 version)
+- Your own copy of **OneShot: WME** (NOT the original 2016 version)
+- Python (the version for your platform is listed below)
 - JDK 8 or above (you can get it as OpenJDK from https://adoptium.net/temurin/releases)
-- The .apk and the ResAdder .zip from the Releases page
+- The .apk and ResAdder 2.0 from the Releases page
 
 Then:
 
-1. Create a folder.
-2. Put the `content` and `gamedata` folders from your OneShot: WME installation in it, along with the .apk you downloaded.
-3. Unzip ResAdder into that same folder.
-4. Run the .exe, and let it do its thing.
-5. Once it's done, install THAT .apk on your device and play OneShot.
+1. Extract ResAdder into a folder.
+2. Run `python -m resadder` in it (or use the .bat on Windows, .sh on UNIX). You get a CLI, and optionally a GUI.
+3. Select your game folder.
+4. Let it decrypt the data and make the APK.
+5. Install THAT .apk on your device and play OneShot.
 
-**NOTICE!** While ResAdder 2.0 is being made, 1.3.3-HOTFIX is temporarily the full game. This will change when ResAdder 2.0 is finished.
+Supported: Windows x64 (CPython 3.12), Linux x64 (3.14), Linux arm64 and armv7 (3.12), Termux arm64 and x64 (3.14).
 
 ## Current versions
 
@@ -55,4 +56,3 @@ Bugs are inevitable, so I would appreciate it if you reported them so I can get 
 
 - xnbcli
 - zipalign and jarsigner
-- PyInstaller
